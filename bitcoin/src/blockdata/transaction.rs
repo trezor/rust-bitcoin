@@ -2609,7 +2609,9 @@ mod tests {
     }
 }
 
-#[cfg(bench)]
+// Avoid building this module during rust-miniscript benchmark CI jobs, since our fork moved `hex_lit`
+// to `dev-dependencies` (see https://github.com/trezor/rust-bitcoin/pull/1#discussion_r4751655782).
+#[cfg(all(test, bench))]
 mod benches {
     use hex_lit::hex;
     use io::sink;
